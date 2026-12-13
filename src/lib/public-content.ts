@@ -20,7 +20,7 @@ export async function publicServices(locale: Locale): Promise<Service[]> {
       category: (["Hair", "Makeup", "Aesthetic", "Wellness"].includes(record.category) ? record.category : "Aesthetic") as Service["category"],
       price: record.price, duration: record.duration, order: record.order,
       priceLabel: record.price > 0 ? formatPrice(record.price, locale) : locale === "fr" ? consultationFr : consultation,
-      image: record.imageUrl ?? record.images[0]?.url ?? fallback?.image ?? "/preview/salon-generated.png",
+      image: record.imageUrl ?? record.images[0]?.url ?? fallback?.image ?? "/media/salon/salon.webp",
     };
   });
 }

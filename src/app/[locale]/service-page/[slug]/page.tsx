@@ -60,7 +60,7 @@ export default async function ServiceDetailPage({
         priceLabel: "",
         summary: publishedService?.summary ?? fallback?.summary ?? "",
         detail: publishedService?.detail ?? fallback?.detail,
-        image: record.imageUrl ?? record.images[0]?.url ?? fallback?.image ?? "/example-pics/hair-look-1.png",
+        image: record.imageUrl ?? record.images[0]?.url ?? fallback?.image ?? "/media/salon/img_5888.webp",
         order: record.order,
       }
     : fallback;

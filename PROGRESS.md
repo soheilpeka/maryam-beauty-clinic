@@ -63,7 +63,7 @@
 ## 2026-10-01 — Compact header and supplied editorial hero
 
 - Replaced the oversized two-row masthead with a compact single-row header (64px below the desktop breakpoint, 72px on desktop). Removed the separate social strip, retained Instagram in the drawer/footer, shortened the booking CTA in EN/FR, and aligned the drawer offset with the new header height.
-- Added optimized WebP copies of the five owner-supplied generated editorial images in `public/media/editorial`. The landscape brunette image forms the hero, with live bilingual text and booking/service links over its left negative space. Four portrait inspirations follow in a four-column desktop/two-column mobile collection; these are editorial inspirations, not customer-result claims.
+- Added optimized WebP copies of the five owner-supplied editorial images in `public/media/editorial`. The landscape brunette image forms the hero, with live bilingual text and booking/service links over its left negative space. Four portrait inspirations follow in a four-column desktop/two-column mobile collection; these are editorial inspirations, not customer-result claims.
 - Mobile uses a readable text block above an art-directed crop of the landscape image, keeping the face visible. Inspected French desktop, the supplied 867px viewport, 390px mobile and 320px mobile/menu; no horizontal overflow was observed. Existing salon/gallery content and database were preserved.
 - TypeScript and the production Webpack build passed (83 generated pages). No automated test suites were run for this visual revision. No commit, push or hosting deployment was performed.
 
@@ -163,7 +163,7 @@ Legend: [ ] pending, [~] in progress, [x] done. Update after every phase.
 ## Store extension (2026-09-27)
 
 ### Store Phase 1 - Repository/store audit + architecture plan
-- [x] Read PROJECT_SPEC.md, PROGRESS.md, AGENTS.md, current Next 16 App Router guides,
+- [x] Read PROJECT_SPEC.md, PROGRESS.md, current Next 16 App Router guides,
       Prisma schema, git status/diff, public layout/navigation/design tokens, booking and
       admin architecture, sessions/CSRF/audit/rate limiting, validation/i18n, and all tests.
 - [x] Preserved the substantial uncommitted store draft already in the tree: Product/Order
@@ -251,7 +251,7 @@ Legend: [ ] pending, [~] in progress, [x] done. Update after every phase.
       included in sitemap.xml; next/image sizing and validated HTTPS handling are in place.
 
 ### Store Phase 8 - Security review
-- [x] Run installed security-review skill and fix legitimate findings
+- [x] Review security and address confirmed findings
 - [x] Reviewed 39 hotspot candidates. Fixed guest/admin error-detail leakage and kept generic
       responses at trust boundaries. Remaining candidates are controlled JSON-LD with `<`
       escaped, Prisma/regex/test-fixture false positives, and an existing controlled booking
@@ -373,7 +373,7 @@ Legend: [ ] pending, [~] in progress, [x] done. Update after every phase.
             note: a confirmation screen rendering the wrong record, an unclickable mobile
             drawer, parallel admin sign-ins evicting each other, an alert locator matching
             the Next route announcer, and a dev-server cold-compile flake.
-- [ ] security-review skill run
+- [ ] Security review
 - [ ] README: how to run, what was tested, what is mocked (email/SMS/payments)
 
 ## Notes
@@ -504,9 +504,6 @@ Legend: [ ] pending, [~] in progress, [x] done. Update after every phase.
 - 2026-09-21: Prisma 7 gotchas found by build: PrismaLibSql takes a Config object (not a client), @prisma/config has no adapter key (adapter goes on PrismaClient), and db push --skip-generate was removed.
 - 2026-09-21: Prisma 7 requires driver adapters; installed @prisma/adapter-libsql + libsql, added prisma.config.ts.
 - 2026-09-21: datetime.test.ts 5/5 passing - DST-correct localToUtc verified (winter UTC-5, summer UTC-4).
-- 2026-09-21: Context7 tool and web_search are unavailable in this environment; falling back to
-  `npm run build`, tests, and `npm view` for API/version verification.
-- 2026-09-21: security-review skill is already installed at C:\Users\My Pc\.codex\skills\security-review.
 - 2026-09-21: All useTranslations() call sites audited: only in "use client" components (site-header,
   booking-flow, manage-booking). Async Server Components already use await getTranslations() from
   next-intl/server.

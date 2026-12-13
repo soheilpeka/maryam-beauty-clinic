@@ -4,6 +4,14 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    // Keep existing CMS records and shared links working.
+    return [
+      { source: "/example-pics/hair-look-1.png", destination: "/media/salon/img_5888.webp" },
+      { source: "/preview/hero-trends-2026.png", destination: "/media/salon/salon.webp" },
+      { source: "/preview/salon-generated.png", destination: "/media/salon/salon.webp" },
+    ];
+  },
   async redirects() {
     return [{ source: "/", destination: "/en", permanent: false }];
   },

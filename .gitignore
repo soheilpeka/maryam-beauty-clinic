@@ -16,11 +16,9 @@ coverage
 prisma/test.schema-hash
 
 # Local browser captures, source photo originals, and visual review output
-/.playwright-mcp/
 /artifacts/
 /pics/
 /*.png
-/.freebuff/
 /srv.log
 /srv.err.log
 /audit*.cjs

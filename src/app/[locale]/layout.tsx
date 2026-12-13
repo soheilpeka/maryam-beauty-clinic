@@ -42,7 +42,7 @@ export async function generateMetadata({
       siteName: "Maryam C Beauté",
       locale: locale === "fr" ? "fr_CA" : "en_CA",
       type: "website",
-      images: [{ url: "/preview/hero-trends-2026.png", alt: "Maryam C Beauté" }],
+      images: [{ url: "/media/salon/salon.webp", alt: "Maryam C Beauté" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -83,7 +83,7 @@ export default async function LocaleLayout({
     url: base,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
-    image: `${base}/preview/hero-trends-2026.png`,
+    image: `${base}/media/salon/salon.webp`,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.streetAddress,
