@@ -16,8 +16,8 @@ export const dynamic = "force-dynamic";
 
 const copy = {
   en: {
-    title: "Maryam C Beauté | Modern beauty, considered",
-    description: "A considered beauty salon for hair, skin and confidence in Brossard, Québec.",
+    title: "Beauty Salon in Brossard | Maryam C Beauté",
+    description: "Discover hair styling, makeup and aesthetic skin care at Maryam C Beauté in Brossard, Québec. Explore our treatments and request your appointment online.",
     kicker: "Maryam C Beauté", hero: "Beauty shines from within.", book: "Book now",
     signature: "The signature work", signatureTitle: "Results that feel like you.", signatureBody: "Every look and treatment is shaped around your features, your lifestyle and the way you want to feel when you leave the salon.", explore: "Explore our services",
     aboutKicker: "About Maryam C Beauté", aboutTitle: "A calm salon. Considered care.", aboutBody: "Maryam C Beauté brings hair, makeup and aesthetic services together in a warm, personal setting in Brossard. Every visit begins with a conversation about you.",
@@ -27,8 +27,8 @@ const copy = {
     storeKicker: "The Maryam C edit", storeTitle: "Bring our beauty salon home", storeBody: "Discover our considered selection of professional hair and skin essentials.", storeLink: "Visit the store", contactKicker: "Come as you are", contactTitle: "Ready for your next chapter?", nav: ["Home", "About", "Services", "Contact us"],
   },
   fr: {
-    title: "Maryam C Beauté | La beauté, avec intention",
-    description: "Un salon raffiné pour les cheveux, la peau et la confiance à Brossard, Québec.",
+    title: "Salon de beauté à Brossard | Maryam C Beauté",
+    description: "Découvrez la coiffure, le maquillage et les soins esthétiques chez Maryam C Beauté à Brossard, Québec. Explorez nos services et demandez un rendez-vous en ligne.",
     kicker: "Maryam C Beauté", hero: "La beauté vient de l'intérieur.", book: "Réserver",
     signature: "Notre signature", signatureTitle: "Des résultats qui vous ressemblent.", signatureBody: "Chaque look et chaque soin sont pensés autour de vos traits, de votre quotidien et de la façon dont vous souhaitez vous sentir en sortant du salon.", explore: "Découvrir nos services",
     aboutKicker: "À propos de Maryam C Beauté", aboutTitle: "Un salon apaisant. Un soin pensé pour vous.", aboutBody: "Maryam C Beauté réunit coiffure, maquillage et soins esthétiques dans un cadre chaleureux et personnel à Brossard. Chaque visite commence par une conversation sur vos envies.",
@@ -42,7 +42,7 @@ const copy = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = copy[locale === "fr" ? "fr" : "en"];
-  return { title: t.title, description: t.description, alternates: { canonical: `/${locale}` } };
+  return { title: t.title, description: t.description, alternates: { canonical: `/${locale}`, languages: { en: "/en", fr: "/fr", "x-default": "/en" } } };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

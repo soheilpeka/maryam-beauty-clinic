@@ -14,6 +14,7 @@ import {
 import { FormField } from "@/components/booking/form-field";
 import { groupBookingServices } from "@/lib/booking-service-groups";
 import groupStyles from "./service-groups.module.css";
+import { trackAnalyticsEvent } from "@/lib/google-analytics";
 
 export interface ServiceOption {
   id: string;
@@ -190,6 +191,7 @@ export function BookingFlow({
             })(),
       });
       setStep("done");
+      trackAnalyticsEvent("booking_request");
     } catch {
       setError(t("errorGeneric"));
     } finally {

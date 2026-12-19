@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { contactSchema, flattenZodErrors } from "@/lib/validation";
 import { translateValidationKey } from "@/lib/booking-ui";
+import { trackAnalyticsEvent } from "@/lib/google-analytics";
 
 export function ContactForm() {
   const t = useTranslations("Contact");
@@ -37,6 +38,7 @@ export function ContactForm() {
         return;
       }
       setSent("provider");
+      trackAnalyticsEvent("contact_request");
     } catch {
       setError(t("sendError"));
     } finally {

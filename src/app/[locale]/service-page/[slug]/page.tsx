@@ -35,10 +35,14 @@ export async function generateMetadata({
   if (!record?.active || !isPublicService(record)) return {};
   const service = { name: locale === "fr" ? record.nameFr ?? record.name : record.name };
   const t = await getTranslations({ locale, namespace: "Meta" });
+  const title = t("serviceDetailTitle", { name: service.name });
+  const description = t("serviceDetailDescription", { name: service.name });
+  const image = record.imageUrl ?? getServiceBySlug(slug)?.image;
   return {
-    title: t("serviceDetailTitle", { name: service.name }),
-    description: t("serviceDetailDescription", { name: service.name }),
+    title,
+    description,
     alternates: { canonical: `/${locale}/service-page/${slug}`, languages: { en: `/en/service-page/${slug}`, fr: `/fr/service-page/${slug}` } },
+    openGraph: { title, description, url: `/${locale}/service-page/${slug}`, type: "website", siteName: BUSINESS.name, locale: locale === "fr" ? "fr_CA" : "en_CA", images: image ? [{ url: image, alt: service.name }] : undefined },
   };
 }
 
@@ -86,9 +90,20 @@ export default async function ServiceDetailPage({
     (s) => s.category === service.category && s.slug !== service.slug,
   ).slice(0, 3);
   const serviceFaqs = service.detail?.faqs?.length ? service.detail.faqs : fallback?.detail?.faqs ?? [];
+  const base = (process.env.NEXT_PUBLIC_BASE_URL ?? BUSINESS.officialSite).replace(/\/$/, "");
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.summary,
+    url: `${base}/${locale}/service-page/${slug}`,
+    provider: { "@id": `${base}/#business` },
+    areaServed: BUSINESS.serviceAreas,
+  };
 
   return (
     <article className="editorial-page service-editorial">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
       {/* Hero */}
       <section className="border-b border-border">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">

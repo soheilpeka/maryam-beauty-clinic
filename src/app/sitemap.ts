@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { SERVICES } from "@/lib/content/services";
 import { prisma } from "@/lib/prisma";
 import { isPublicService } from "@/lib/public-service";
 export const dynamic = "force-dynamic";
@@ -13,7 +12,6 @@ export const dynamic = "force-dynamic";
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_BASE_URL ?? "https://maryamcbeaute.ca";
-  const now = new Date();
   const langs = (path: string) =>
     Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`]));
 
@@ -41,7 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const r of staticRoutes) {
       entries.push({
         url: `${base}/${locale}${r.path}`,
-        lastModified: now,
         changeFrequency: r.change,
         priority: r.priority,
         alternates: { languages: langs(r.path) },
@@ -50,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const s of services) {
       entries.push({
         url: `${base}/${locale}/service-page/${s.slug}`,
-        lastModified: s.updatedAt ?? now,
+        lastModified: s.updatedAt ?? undefined,
         changeFrequency: "monthly" as const,
         priority: 0.8,
         alternates: { languages: langs(`/service-page/${s.slug}`) },

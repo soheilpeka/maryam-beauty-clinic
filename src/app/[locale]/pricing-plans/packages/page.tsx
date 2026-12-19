@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: french ? "Forfaits de soins | Maryam C Beauté" : "Skin treatment packages | Maryam C Beauté",
     description: french ? "Découvrez nos forfaits Discovery, Glow Renewal, Essential, Platinum et Diamond : soins, parcours et options de paiement." : "Explore Discovery, Glow Renewal, Essential, Platinum and Diamond skin programs, treatments, schedules and payment options.",
     robots: { index: true, follow: true },
-    alternates: { languages: { en: "/en/pricing-plans/packages", fr: "/fr/pricing-plans/packages" } },
+    alternates: { canonical: `/${locale}/pricing-plans/packages`, languages: { en: "/en/pricing-plans/packages", fr: "/fr/pricing-plans/packages" } },
   };
 }
 

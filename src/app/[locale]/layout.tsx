@@ -6,9 +6,10 @@ import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CartProvider } from "@/components/store/cart-context";
-import { BUSINESS } from "@/lib/content/business";
+import { BUSINESS, HOURS } from "@/lib/content/business";
 import { publicServices } from "@/lib/public-content";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import "../globals.css";
 import "../site-motion.css";
 
@@ -27,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const base = process.env.NEXT_PUBLIC_BASE_URL || "https://maryamcbeaute.ca";
-  const title = locale === "fr" ? "Maryam C Beauté | La beauté, avec intention" : "Maryam C Beauté | Modern beauty, considered";
+  const title = locale === "fr" ? "Salon de beauté à Brossard | Maryam C Beauté" : "Beauty Salon in Brossard | Maryam C Beauté";
   const description = locale === "fr"
     ? "Coiffure, maquillage et soins esthétiques chez Maryam C Beauté à Brossard, Québec."
     : "Hair, makeup and aesthetic services at Maryam C Beauté in Brossard, Québec.";
@@ -38,7 +39,6 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: base,
       siteName: "Maryam C Beauté",
       locale: locale === "fr" ? "fr_CA" : "en_CA",
       type: "website",
@@ -49,10 +49,7 @@ export async function generateMetadata({
       title,
       description,
     },
-    alternates: {
-      canonical: `${base}/${locale}`,
-      languages: { en: `${base}/en`, fr: `${base}/fr` },
-    },
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
     robots: { index: true, follow: true },
   };
 }
@@ -74,7 +71,7 @@ export default async function LocaleLayout({
     getMessages(),
     getTranslations({ locale, namespace: "Nav" }),
   ]);
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "https://maryamcbeaute.ca";
+  const base = (process.env.NEXT_PUBLIC_BASE_URL || "https://maryamcbeaute.ca").replace(/\/$/, "");
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
@@ -93,6 +90,9 @@ export default async function LocaleLayout({
       addressCountry: BUSINESS.country,
     },
     sameAs: BUSINESS.social.map((item) => item.href),
+    hasMap: BUSINESS.mapsHref,
+    openingHours: HOURS.filter((row) => row.open !== "Closed").map((row) => `${row.en.slice(0, 2)}${row.en.includes("–") ? `-${row.en.split("–")[1].slice(0, 2)}` : ""} ${row.open.replace("–", "-")}`),
+    areaServed: BUSINESS.serviceAreas,
   };
 
   return (
@@ -117,6 +117,7 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter />
+            <GoogleAnalytics locale={locale === "fr" ? "fr" : "en"} />
             <ScrollReveal />
           </CartProvider>
         </NextIntlClientProvider>
