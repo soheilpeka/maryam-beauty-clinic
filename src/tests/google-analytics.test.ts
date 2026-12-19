@@ -1,7 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { analyticsLandingLocation, analyticsLocation, isAnalyticsPage } from "@/lib/google-analytics";
+import { analyticsLandingLocation, analyticsLocation, analyticsMeasurementId, isAnalyticsPage } from "@/lib/google-analytics";
 
 const origin = "https://maryamcbeaute.ca";
+
+describe("analytics measurement ID", () => {
+  it("uses the salon's production property only on its HTTPS domains by default", () => {
+    expect(analyticsMeasurementId(origin, "")).toBe("G-41KX3ECBFR");
+    expect(analyticsMeasurementId("https://www.maryamcbeaute.ca", "")).toBe("G-41KX3ECBFR");
+    expect(analyticsMeasurementId("http://localhost:3000", "")).toBeUndefined();
+    expect(analyticsMeasurementId("https://preview.example.com", "")).toBeUndefined();
+    expect(analyticsMeasurementId("https://maryamcbeaute.ca.example.com", "")).toBeUndefined();
+  });
+
+  it("allows an explicitly configured property for testing or future changes", () => {
+    expect(analyticsMeasurementId("http://localhost:3000", "G-TEST123")).toBe("G-TEST123");
+    expect(analyticsMeasurementId(origin, "invalid")).toBeUndefined();
+  });
+});
 
 describe("public analytics locations", () => {
   it.each(["/en", "/fr/booking", "/en/contact", "/fr/service-page/haircuts", "/en/store/shampoo"])("allows public page %s", (path) => {

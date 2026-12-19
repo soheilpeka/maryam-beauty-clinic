@@ -13,10 +13,10 @@
 
 ## Analytics and advertising measurement
 
-- Create or use the salon's GA4 property and its production web data stream. Set `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` to the stream's `G-…` Measurement ID and deploy the site. Keep this variable empty on previews.
+- The salon's GA4 web stream (`G-41KX3ECBFR`) is configured for the production HTTPS domain. `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` can override the default if the property changes or an isolated test stream is needed. Leave this variable empty on normal previews.
 - Disable enhanced measurement in the GA4 web stream (the site sends its own sanitized page views and successful form events). Disable collection of Google signals and ads personalization. Avoid adding automated form, checkout or sensitive URL tracking.
 - Verify consent acceptance and refusal, page views, `booking_request` and `contact_request` in GA4 DebugView/Realtime with controlled test data. These events represent successful requests, not approved appointments or completed payment. Mark them as key events and link the existing Google Ads account to import conversions where supported. Verify attribution before spending money.
-- Marketing measurement is optional and its bilingual consent control is only visible when a production Measurement ID is configured. No customer name, email, phone, message or booking reference is passed as an event parameter.
+- Marketing measurement is optional and its bilingual consent control is visible on the production HTTPS site or when an explicit Measurement ID is configured. No customer name, email, phone, message or booking reference is passed as an event parameter.
 
 ## Google Search campaign draft
 

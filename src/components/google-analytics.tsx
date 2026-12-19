@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
-  GA_ID, ANALYTICS_CONSENT_EVENT, getAnalyticsConsent, saveAnalyticsConsent,
+  getBrowserAnalyticsId, ANALYTICS_CONSENT_EVENT, getAnalyticsConsent, saveAnalyticsConsent,
   analyticsLocation, analyticsLandingLocation, isAnalyticsPage, type AnalyticsConsent,
 } from "@/lib/google-analytics";
 
@@ -21,17 +21,23 @@ function subscribe(callback: () => void) {
   };
 }
 
+// The document origin is constant until the browser loads a new document.
+function subscribeToOrigin() {
+  return () => {};
+}
+
 export function GoogleAnalytics({ locale }: { locale: "en" | "fr" }) {
   const pathname = usePathname();
+  const measurementId = useSyncExternalStore(subscribeToOrigin, getBrowserAnalyticsId, () => undefined);
   const consent = useSyncExternalStore(subscribe, getAnalyticsConsent, () => null);
   const [settings, setSettings] = useState(false);
   const lastPage = useRef<string | undefined>(undefined);
   const t = copy[locale];
 
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!measurementId) return;
     const location = analyticsLocation(pathname, window.location.origin);
-    Reflect.set(window, `ga-disable-${GA_ID}`, consent !== "granted" || !location);
+    Reflect.set(window, `ga-disable-${measurementId}`, consent !== "granted" || !location);
     if (consent !== "granted" || !location) {
       lastPage.current = undefined;
       return;
@@ -43,21 +49,21 @@ export function GoogleAnalytics({ locale }: { locale: "en" | "fr" }) {
       window.gtag = function () { window.dataLayer?.push(arguments); };
       window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "denied", ad_personalization: "denied" });
       window.gtag("js", new Date());
-      window.gtag("config", GA_ID, { send_page_view: false, page_location: location, page_referrer: "", allow_google_signals: false, allow_ad_personalization_signals: false });
+      window.gtag("config", measurementId, { send_page_view: false, page_location: location, page_referrer: "", allow_google_signals: false, allow_ad_personalization_signals: false });
       const script = document.createElement("script");
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
       document.head.appendChild(script);
     }
     window.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "denied", ad_personalization: "denied" });
     window.gtag("set", { page_location: location, page_referrer: "" });
     if (lastPage.current !== location) {
-      window.gtag("event", "page_view", { send_to: GA_ID, page_location: analyticsLandingLocation(pathname, window.location.origin, window.location.search), page_referrer: "" });
+      window.gtag("event", "page_view", { send_to: measurementId, page_location: analyticsLandingLocation(pathname, window.location.origin, window.location.search), page_referrer: "" });
       lastPage.current = location;
     }
-  }, [consent, pathname]);
+  }, [consent, measurementId, pathname]);
 
-  if (!GA_ID || !isAnalyticsPage(pathname)) return null;
+  if (!measurementId || !isAnalyticsPage(pathname)) return null;
 
   function choose(choice: AnalyticsConsent) {
     saveAnalyticsConsent(choice);

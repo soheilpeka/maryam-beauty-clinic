@@ -1,5 +1,15 @@
-export const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? "")
-  ? process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID : undefined;
+const PRODUCTION_ANALYTICS_ID = "G-41KX3ECBFR";
+
+export function analyticsMeasurementId(origin: string, configuredId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID) {
+  if (configuredId) return /^G-[A-Z0-9]+$/.test(configuredId) ? configuredId : undefined;
+  return origin === "https://maryamcbeaute.ca" || origin === "https://www.maryamcbeaute.ca"
+    ? PRODUCTION_ANALYTICS_ID
+    : undefined;
+}
+
+export function getBrowserAnalyticsId() {
+  return analyticsMeasurementId(window.location.origin);
+}
 
 export const ANALYTICS_CONSENT_KEY = "maryam-analytics-consent";
 export const ANALYTICS_CONSENT_EVENT = "maryam:analytics-consent";
@@ -60,8 +70,9 @@ export function saveAnalyticsConsent(choice: AnalyticsConsent) {
 }
 
 export function trackAnalyticsEvent(event: AnalyticsEvent) {
-  if (!GA_ID || getAnalyticsConsent() !== "granted") return;
+  const measurementId = getBrowserAnalyticsId();
+  if (!measurementId || getAnalyticsConsent() !== "granted") return;
   const pageLocation = analyticsLocation(window.location.pathname, window.location.origin);
   if (!pageLocation) return;
-  window.gtag?.("event", event, { send_to: GA_ID, page_location: pageLocation, page_referrer: "" });
+  window.gtag?.("event", event, { send_to: measurementId, page_location: pageLocation, page_referrer: "" });
 }
